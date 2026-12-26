@@ -1,5 +1,12 @@
 # Changelog
 
+## [26.12.0](https://github.com/void-community/Void.Plugins/compare/Menus-v0.1.3...Menus-v26.12.0) (2026-12-26)
+
+
+### Features
+
+* Bump Void.Data from 0.1.15 to 26.12.0 ([#94](https://github.com/void-community/Void.Plugins/issues/94)) ([c832df2](https://github.com/void-community/Void.Plugins/commit/c832df28448d2373e7886138ef6437a57e063ed8))
+
 ## [0.1.3](https://github.com/void-community/Void.Plugins/compare/Menus-v0.1.2...Menus-v0.1.3) (2026-11-01)
 
 
