@@ -38,6 +38,9 @@ jobs:
     outputs:
       info: ${{ toJSON(steps.release.outputs) }}
     steps:
+      - name: Checkout repository
+        uses: actions/checkout@v4
+
       # Pull requests and commits made with GITHUB_TOKEN wait for approval before their checks run,
       # so release pull requests couldn't pass the required checks
       - name: Create GitHub App Token
@@ -57,7 +60,38 @@ jobs:
           token: ${{ steps.app-token.outputs.token }}
           config-file: .github/RELEASE_PLEASE/config.json
           manifest-file: .github/RELEASE_PLEASE/manifest.json
+          skip-github-pull-request: true
 
       - name: Print Release Info
         continue-on-error: true
         run: echo "${{ toJSON(steps.release.outputs) }}"
+
+      # CalVer: YY.M.MICRO (UTC). MICRO starts at 0 and resets every month, separately for each plugin.
+      # The month has no leading zero because NuGet strips it.
+      # The action ignores release-as when a manifest is used, the CLI does not. The CLI applies it to
+      # every package, so it runs once per plugin.
+      - name: Create or update release pull requests
+        env:
+          GITHUB_TOKEN: ${{ steps.app-token.outputs.token }}
+        run: |
+          set -euo pipefail
+          manifest=.github/RELEASE_PLEASE/manifest.json
+          period=$(date -u +'%y.%-m')
+          mapfile -t paths < <(jq -r 'keys[]' "$manifest")
+          for path in "${paths[@]}"; do
+            current=$(jq -r --arg path "$path" '.[$path]' "$manifest")
+            if [ "${current%.*}" = "$period" ]; then
+              next="${period}.$(( ${current##*.} + 1 ))"
+            else
+              next="${period}.0"
+            fi
+            echo "::notice::Next version of $path: $current -> $next"
+            npx --yes release-please@17.13.1 release-pr \
+              --token="$GITHUB_TOKEN" \
+              --repo-url="$GITHUB_REPOSITORY" \
+              --target-branch=main \
+              --config-file=.github/RELEASE_PLEASE/config.json \
+              --manifest-file="$manifest" \
+              --path="$path" \
+              --release-as="$next"
+          done
