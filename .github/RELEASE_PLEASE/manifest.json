@@ -1,6 +1,6 @@
 {
-  "src/BossBars": "0.0.9",
+  "src/BossBars": "26.12.0",
   "src/Menus": "26.12.0",
-  "src/PlayerPositions": "0.0.8",
+  "src/PlayerPositions": "26.12.0",
   "src/TabLists": "0.0.11"
 }
