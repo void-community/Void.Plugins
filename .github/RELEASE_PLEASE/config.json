@@ -3,13 +3,10 @@
   "include-component-in-tag": true,
   "include-v-in-tag": true,
   "release-type": "simple",
-  "versioning": "prerelease",
+  "versioning": "always-bump-patch",
   "pull-request-header": ":robot: Development Build",
   "pull-request-footer": "This PR was generated with Release Please.",
   "draft": false,
-
-  "bump-minor-pre-major": true,
-  "bump-patch-for-minor-pre-major": true,
 
   "packages": {
     "src/BossBars": {

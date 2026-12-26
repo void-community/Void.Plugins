@@ -4,7 +4,7 @@ on:
   pull_request:
 
 jobs:
-  semver:
+  version:
     uses: ./.github/workflows/version.yml
     secrets: inherit
     with:
@@ -62,7 +62,7 @@ jobs:
           echo "any=$([ "$matrix" != "[]" ] && echo true || echo false)" >> "$GITHUB_OUTPUT"
 
   test:
-    needs: [semver, changes]
+    needs: [version, changes]
     if: ${{ needs.changes.outputs.any == 'true' }}
     runs-on: ubuntu-latest
     strategy:
@@ -76,7 +76,7 @@ jobs:
       - name: Setup .NET
         uses: actions/setup-dotnet@v4
         with:
-          dotnet-version: ${{ needs.semver.outputs.dotnet-version }}
+          dotnet-version: ${{ needs.version.outputs.dotnet-version }}
           cache: true
           cache-dependency-path: |
             src/**/*.csproj
@@ -86,16 +86,16 @@ jobs:
         run: dotnet test ${{ matrix.tests }} --configuration Release
 
   build:
-    needs: semver
+    needs: version
     uses: ./.github/workflows/dotnet.yml
     with:
-      dotnet-version: ${{ needs.semver.outputs.dotnet-version }}
-      release-info: ${{ needs.semver.outputs.release-info }}
+      dotnet-version: ${{ needs.version.outputs.dotnet-version }}
+      release-info: ${{ needs.version.outputs.release-info }}
 
   # The one check to require in the ruleset: other jobs may be skipped or renamed with the plugin list
   checks:
     if: ${{ always() }}
-    needs: [semver, validate, changes, test, build]
+    needs: [version, validate, changes, test, build]
     runs-on: ubuntu-latest
     steps:
       - name: Check results
