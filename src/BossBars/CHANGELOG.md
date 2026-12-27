@@ -1,5 +1,12 @@
 # Changelog
 
+## [26.12.0](https://github.com/void-community/Void.Plugins/compare/BossBars-v0.0.9...BossBars-v26.12.0) (2026-12-26)
+
+
+### Features
+
+* Bump Void.Data from 0.1.15 to 26.12.0 ([#94](https://github.com/void-community/Void.Plugins/issues/94)) ([c832df2](https://github.com/void-community/Void.Plugins/commit/c832df28448d2373e7886138ef6437a57e063ed8))
+
 ## [0.0.9](https://github.com/void-community/Void.Plugins/compare/BossBars-v0.0.8...BossBars-v0.0.9) (2026-10-20)
 
 
