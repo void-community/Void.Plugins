@@ -1,5 +1,6 @@
 {
   "separate-pull-requests": true,
+  "always-update": true,
   "include-component-in-tag": true,
   "include-v-in-tag": true,
   "release-type": "simple",
